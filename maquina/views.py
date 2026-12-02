@@ -1,6 +1,7 @@
 from django.shortcuts import render
-from .models import Equipo
-from .models import Mantenimiento
+from rest_framework import viewsets
+from .models import Equipo, Mantenimiento
+from .serializers import EquipoSerializer, MantenimientoSerializer
 
 def lista_equipos(request):
     equipos = Equipo.objects.all()
@@ -12,5 +13,15 @@ def historial_mantenimiento(request):
     return render(request, 'maquina/historial_mantenimiento.html', {'mantenimientos': mantenimientos})
 
 def home(request):
-    return render('request','maquina/home.html')
+    return render(request, 'maquina/home.html')
+
+
+class EquipoViewSet(viewsets.ModelViewSet):
+    queryset = Equipo.objects.all()
+    serializer_class = EquipoSerializer
+
+
+class MantenimientoViewSet(viewsets.ModelViewSet):
+    queryset = Mantenimiento.objects.all()
+    serializer_class = MantenimientoSerializer
 

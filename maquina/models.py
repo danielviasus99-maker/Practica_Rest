@@ -2,7 +2,6 @@ from django.db import models
 
 class Equipo(models.Model):
     id_equipo = models.AutoField(primary_key=True)
-    categoria = models.CharField(max_length=100, default='' )
     marca = models.CharField(max_length=100, default='')
     ubicacion = models.CharField(max_length=150, default='')
     id_gimnasio = models.ForeignKey('gimnasioapp.Gimnasio', on_delete=models.CASCADE, null=True, blank=True)
@@ -11,7 +10,7 @@ class Equipo(models.Model):
     estado = models.CharField(max_length=50)
 
     def __str__(self):
-        return f"{self.categoria} ({self.estado_equipo})"
+        return f"{self.categoria} ({self.estado})"
 
 
 
