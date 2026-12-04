@@ -14,8 +14,6 @@ router.register(r'gimnasios', views.GimnasioViewSet)
 router.register(r'usuarios', views.UsuarioViewSet)
 router.register(r'ejercicios', views.EjercicioViewSet)
 router.register(r'rutinas', views.RutinaViewSet)
-router.register(r'detalles-rutina', views.DetalleRutinaViewSet)
-router.register(r'sesiones-entrenamiento', views.SesionEntrenamientoViewSet)
 
 urlpatterns = [
     path('admin/', admin.site.urls),
