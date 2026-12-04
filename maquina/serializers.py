@@ -8,10 +8,8 @@ class EquipoSerializer(serializers.ModelSerializer):
         fields = [
             "id_equipo",
             "marca",
-            "ubicacion",
             "categoria",
-            "numero_serie",
-            "estado"
+            "numero_serie"
         ]
 
 
