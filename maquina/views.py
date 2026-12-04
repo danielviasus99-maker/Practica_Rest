@@ -1,7 +1,7 @@
 from django.shortcuts import render
 from rest_framework import viewsets
 from .models import Equipo, Mantenimiento
-from .serializers import EquipoSerializer, MantenimientoSerializer
+from .serializers import EquipoSerializer
 
 def lista_equipos(request):
     equipos = Equipo.objects.all()
@@ -20,8 +20,4 @@ class EquipoViewSet(viewsets.ModelViewSet):
     queryset = Equipo.objects.all()
     serializer_class = EquipoSerializer
 
-
-class MantenimientoViewSet(viewsets.ModelViewSet):
-    queryset = Mantenimiento.objects.all()
-    serializer_class = MantenimientoSerializer
 

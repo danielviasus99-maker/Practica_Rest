@@ -6,7 +6,7 @@ app_name = 'maquina'
 
 router = DefaultRouter()
 router.register(r'equipos', views.EquipoViewSet)
-router.register(r'mantenimientos', views.MantenimientoViewSet)
+
 
 urlpatterns = [
     path('', views.lista_equipos, name='lista_equipos'),

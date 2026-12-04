@@ -8,7 +8,4 @@ class EquipoSerializer(serializers.ModelSerializer):
         fields = '__all__'
 
 
-class MantenimientoSerializer(serializers.ModelSerializer):
-    class Meta:
-        model = Mantenimiento
-        fields = '__all__'
+
