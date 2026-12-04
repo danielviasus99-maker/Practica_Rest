@@ -6,7 +6,13 @@ from .models import (
 class EjercicioSerializer(serializers.ModelSerializer):
     class Meta:
         model = Ejercicio
-        fields = '__all__'
+        fields = [
+            "id_ejercicio",
+            "nombre_ejercicio",
+            "grupo_muscular",
+            "tipo_ejercicio",
+            "descripcion_tecnica"
+        ]
 
 
 

@@ -5,7 +5,14 @@ from .models import Equipo, Mantenimiento
 class EquipoSerializer(serializers.ModelSerializer):
     class Meta:
         model = Equipo
-        fields = '__all__'
+        fields = [
+            "id_equipo",
+            "marca",
+            "ubicacion",
+            "categoria",
+            "numero_serie",
+            "estado"
+        ]
 
 
 
