@@ -7,29 +7,13 @@ from django.db import migrations, models
 class Migration(migrations.Migration):
 
     dependencies = [
+        ('gimnasioapp', '0002_remove_sesionentrenamiento_hora_fin_and_more'),
         ('maquina', '0001_initial'),
     ]
 
     operations = [
-        migrations.CreateModel(
-            name='Mantenimiento',
-            fields=[
-                ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
-                ('descripcion_problema', models.TextField()),
-                ('fecha_reporte', models.DateField(auto_now_add=True)),
-                ('estado', models.CharField(default='Pendiente', max_length=50)),
-            ],
-        ),
         migrations.DeleteModel(
             name='Sesion',
-        ),
-        migrations.RemoveField(
-            model_name='equipo',
-            name='descripcion',
-        ),
-        migrations.RemoveField(
-            model_name='equipo',
-            name='fecha_adquisicion',
         ),
         migrations.RemoveField(
             model_name='equipo',
@@ -41,12 +25,19 @@ class Migration(migrations.Migration):
         ),
         migrations.RemoveField(
             model_name='equipo',
+            name='descripcion',
+        ),
+        migrations.RemoveField(
+            model_name='equipo',
+            name='fecha_adquisicion',
+        ),
+        migrations.RemoveField(
+            model_name='equipo',
             name='ultimo_mantenimiento',
         ),
-        migrations.AddField(
+        migrations.RemoveField(
             model_name='equipo',
-            name='categoria',
-            field=models.CharField(default='', max_length=100),
+            name='estado',
         ),
         migrations.AddField(
             model_name='equipo',
@@ -56,32 +47,46 @@ class Migration(migrations.Migration):
         migrations.AddField(
             model_name='equipo',
             name='id_gimnasio',
-            field=models.IntegerField(default=1),
+            field=models.ForeignKey(blank=True, null=True, on_delete=django.db.models.deletion.CASCADE, to='gimnasioapp.gimnasio'),
+        ),
+        migrations.AddField(
+            model_name='equipo',
+            name='categoria',
+            field=models.CharField(default='', max_length=100),
             preserve_default=False,
         ),
         migrations.AddField(
             model_name='equipo',
             name='marca',
             field=models.CharField(default='', max_length=100),
+            preserve_default=False,
         ),
         migrations.AddField(
             model_name='equipo',
             name='numero_serie',
             field=models.CharField(default='', max_length=100, unique=True),
+            preserve_default=False,
         ),
         migrations.AddField(
             model_name='equipo',
             name='ubicacion',
             field=models.CharField(default='', max_length=150),
-        ),
-        migrations.AlterField(
-            model_name='equipo',
-            name='estado',
-            field=models.CharField(max_length=50),
+            preserve_default=False,
         ),
         migrations.AddField(
-            model_name='mantenimiento',
-            name='equipo',
-            field=models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, to='maquina.equipo'),
+            model_name='equipo',
+            name='estado',
+            field=models.CharField(default='operativo', max_length=50),
+            preserve_default=False,
+        ),
+        migrations.CreateModel(
+            name='Mantenimiento',
+            fields=[
+                ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
+                ('fecha_mantenimiento', models.DateField()),
+                ('descripcion', models.TextField(blank=True, null=True)),
+                ('estado', models.CharField(default='pendiente', max_length=50)),
+                ('equipo', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, related_name='mantenimientos', to='maquina.equipo')),
+            ],
         ),
     ]

@@ -3,11 +3,12 @@ from .models import Rutina
 from django.contrib.auth.admin import UserAdmin
 from .models import Usuario
 
+
 @admin.register(Rutina)
 class RutinaAdmin(admin.ModelAdmin):
-    list_display = ('nombre', 'nivel', 'creado_en')
-    list_filter = ('nivel',)
-    search_fields = ('nombre', 'descripcion')
+    list_display = ('id_rutina', 'nombre_rutina', 'objetivo')
+    list_filter = ('frecuencia_semanal',)
+
     
 @admin.register(Usuario)
 class UsuarioAdmin(UserAdmin):

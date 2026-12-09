@@ -1,7 +1,5 @@
 from django.contrib import admin
-from .models import Mantenimiento
-from .models import Equipo
-
+from .models import Mantenimiento, Equipo  
 # Register your models here.
 
 
@@ -11,8 +9,9 @@ class EquipoAdmin(admin.ModelAdmin):
     list_filter = ('estado', 'categoria', 'ubicacion')
     search_fields = ('marca', 'numero_serie', 'categoria')
 
+
 @admin.register(Mantenimiento)
 class MantenimientoAdmin(admin.ModelAdmin):
-    list_display = ('equipo', 'fecha_reporte', 'estado', 'descripcion_problema')
-    list_filter = ('estado', 'fecha_reporte')
-    search_fields = ('equipo__marca', 'equipo__numero_serie', 'descripcion_problema')
+    list_display = ('id', 'equipo', 'fecha_mantenimiento', 'estado')
+    list_filter = ('estado',)
+

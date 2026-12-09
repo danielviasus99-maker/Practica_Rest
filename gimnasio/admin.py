@@ -1,13 +1,13 @@
 from django.contrib import admin
-from .models import Rutina
 from django.contrib.auth.admin import UserAdmin
-from .models import Usuario
+from .models import Gimnasio, Usuario, Ejercicio, Rutina, DetalleRutina, SesionEntrenamiento
 
-@admin.register(Rutina)
-class RutinaAdmin(admin.ModelAdmin):
-    list_display = ('nombre', 'nivel', 'creado_en')
-    list_filter = ('nivel',)
-    search_fields = ('nombre', 'descripcion')
+admin.site.register(Gimnasio)
+admin.site.register(Ejercicio)
+admin.site.register(Rutina)
+admin.site.register(DetalleRutina)
+admin.site.register(SesionEntrenamiento)
+
     
 @admin.register(Usuario)
 class UsuarioAdmin(UserAdmin):
